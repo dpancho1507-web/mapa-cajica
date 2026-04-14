@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Exhibidores - Norte</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* PANEL IZQUIERDO */
+    #sidebar {
+      width: 300px;
+      background: #f4f4f4;
+      overflow-y: auto;
+      border-right: 2px solid #ddd;
+    }
+
+    #sidebar h2 {
+      background: #780096;
+      color: white;
+      margin: 0;
+      padding: 15px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .item {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .item:hover {
+      background: #e0d4f5;
+    }
+
+    /* MAPA */
+    #map {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LISTA -->
+<div id="sidebar">
+  <h2>Puntos Exhibidores</h2>
+  <div id="lista"></div>
+</div>
+
+<!-- MAPA -->
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  const limitesCajica = L.latLngBounds(
+    [4.8800, -74.0700],
+    [4.9500, -74.0000]
+  );
+
+  const map = L.map('map', {
+    maxBounds: limitesCajica,
+    maxBoundsViscosity: 1.0,
+    minZoom: 13,
+    maxZoom: 18
+  });
+
+  map.fitBounds(limitesCajica);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+</script>
+
+<!--  Cargar puntos -->
+<script src="puntos.js"></script>
+
+</body>
+</html>
